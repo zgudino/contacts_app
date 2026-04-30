@@ -122,7 +122,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => const CreatePostSheet(),
+      builder: (_) => const CreateContactSheet(),
     );
     if (created != null && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -192,14 +192,14 @@ class _ContactsScreenState extends State<ContactsScreen> {
   }
 }
 
-class CreatePostSheet extends StatefulWidget {
-  const CreatePostSheet({super.key});
+class CreateContactSheet extends StatefulWidget {
+  const CreateContactSheet({super.key});
 
   @override
-  State<CreatePostSheet> createState() => _CreatePostSheetState();
+  State<CreateContactSheet> createState() => _CreateContactSheetState();
 }
 
-class _CreatePostSheetState extends State<CreatePostSheet> {
+class _CreateContactSheetState extends State<CreateContactSheet> {
   final _formKey = GlobalKey<FormState>();
   final _firstNameController = TextEditingController();
   final _lastNameController = TextEditingController();
