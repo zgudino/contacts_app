@@ -280,8 +280,9 @@ class _CreateContactSheetState extends State<CreateContactSheet> {
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) return null;
-                if (int.tryParse(value.trim()) == null)
+                if (int.tryParse(value.trim()) == null) {
                   return 'Ingresa un número válido';
+                }
                 return null;
               },
             ),
