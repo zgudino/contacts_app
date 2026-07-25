@@ -29,7 +29,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => const CreateContactSheet(),
+      builder: (_) => CreateContactSheet(ageValidator: validateAge),
     );
     if (created != null && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -58,14 +58,21 @@ class _ContactsScreenState extends State<ContactsScreen> {
           }
           if (snapshot.hasError) {
             return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.error_outline, size: 48, color: Colors.red),
-                  const SizedBox(height: 8),
-                  Text('${snapshot.error}'),
-                  TextButton(onPressed: _refresh, child: const Text('Retry')),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.error_outline,
+                      size: 48,
+                      color: Colors.red,
+                    ),
+                    const SizedBox(height: 48),
+                    Text('${snapshot.error}'),
+                    TextButton(onPressed: _refresh, child: const Text('Retry')),
+                  ],
+                ),
               ),
             );
           }

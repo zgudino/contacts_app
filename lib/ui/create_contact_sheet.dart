@@ -1,8 +1,30 @@
 import 'package:contacts_app/main.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widget_previews.dart';
+
+String? validateAge(String? value) {
+  if (value == null || value.trim().isEmpty) return null;
+  if (int.tryParse(value.trim()) == null) {
+    return 'Ingresa un número válido';
+  }
+  return null;
+}
 
 class CreateContactSheet extends StatefulWidget {
-  const CreateContactSheet({super.key});
+  const CreateContactSheet({
+    super.key,
+    this.ageValidator,
+    this.initialAge,
+    this.autovalidateMode = AutovalidateMode.disabled,
+  });
+
+  final FormFieldValidator<String>? ageValidator;
+
+  /// Seeds the age field, primarily so previews can render invalid-state
+  /// text without needing user interaction.
+  final String? initialAge;
+
+  final AutovalidateMode autovalidateMode;
 
   @override
   State<CreateContactSheet> createState() => _CreateContactSheetState();
@@ -15,6 +37,12 @@ class _CreateContactSheetState extends State<CreateContactSheet> {
   final _ageController = TextEditingController();
   final _addressController = TextEditingController();
   bool _loading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialAge != null) _ageController.text = widget.initialAge!;
+  }
 
   @override
   void dispose() {
@@ -87,13 +115,8 @@ class _CreateContactSheetState extends State<CreateContactSheet> {
                 labelText: 'Edad (opcional)',
                 border: OutlineInputBorder(),
               ),
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) return null;
-                if (int.tryParse(value.trim()) == null) {
-                  return 'Ingresa un número válido';
-                }
-                return null;
-              },
+              validator: widget.ageValidator,
+              autovalidateMode: widget.autovalidateMode,
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -114,3 +137,13 @@ class _CreateContactSheetState extends State<CreateContactSheet> {
     );
   }
 }
+
+@Preview(name: 'Empty')
+Widget createContactSheetBlankPreview() => CreateContactSheet();
+
+@Preview(name: 'Invalid Age')
+Widget createContactSheetInvalidPreview() => CreateContactSheet(
+  ageValidator: validateAge,
+  initialAge: 'abc',
+  autovalidateMode: AutovalidateMode.always,
+);
